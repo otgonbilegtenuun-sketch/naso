@@ -6,6 +6,8 @@
 <title>For Naso</title>
 <meta name="description" content="I love you, in 300 languages.">
 <meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="words.webp" as="image">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
@@ -22,10 +24,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background:#05070d;overflow:hidden;color:#fff4d6;font-family:Georgia,"Times New Roman","Noto Serif",serif}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}html,body{height:100%;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background:#05070d;overflow:hidden;color:#fff4d6;font-family:Georgia,"Times New Roman","Noto Serif",serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #gl{cursor:grab}#gl:active{cursor:grabbing}
-#glow{pointer-events:none;mix-blend-mode:screen;filter:blur(16px);opacity:.6}
 #side{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:min(350px,calc(100vw - 32px));opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 0s 1.4s}
 #side.on{opacity:1;visibility:visible;transition:opacity 1.4s}
 @media(max-width:699px){#side{right:16px;width:auto}#side #card{padding:14px 16px}}
@@ -71,11 +72,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 @media(max-width:699px){.mol #side{right:112px}.mol.asking #i2{opacity:0;transition:opacity .4s}#back span{display:none}#back{height:50px;padding:0 16px 0 9px}#i1{top:max(82px,calc(env(safe-area-inset-top) + 70px))}#i2{right:18px;top:max(86px,calc(env(safe-area-inset-top) + 74px));transform:none;font-size:13px}#i2 ul{grid-auto-flow:column;gap:10px}#i2 b{width:40px;height:40px;font-size:18px}}
 @media(max-height:520px){#i2{top:42%}#i2 ul{grid-auto-flow:column}#i1 p{display:none}#i3{width:150px}}
 #hint{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 50px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 150px);text-align:center;font-size:15px;line-height:1.4;padding:8px 16px;border-radius:12px;background:#0b0d14d9;pointer-events:none;opacity:0;transition:opacity 1s}#hint.on{opacity:1}
+#load{position:fixed;left:50%;top:44%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle,#fff3c4,#ffc42e 35%,#ffb52e00 72%);animation:wait 1.6s ease-in-out infinite}
+@keyframes wait{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.5);opacity:1}}
 [hidden]{display:none!important}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas><canvas id="glow"></canvas>
+<canvas id="gl"></canvas><div id="load" role="status" aria-label="Loading"></div>
 <div id="side">
 <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Type a country or language" aria-label="Search for a country or language">
 <div id="list" hidden></div>
@@ -95,8 +98,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 <svg id="i3" viewBox="0 0 250 112" role="img" aria-label="Structural formula of sodium sulfate"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M95 30l19 17M135 66l19 17M133 45l17-16M138 50l17-16M95 79l17-16M100 84l17-16"/></g><g fill="currentColor" font-size="22" text-anchor="middle"><text x="125" y="64">S</text><text x="84" y="30">O</text><text x="166" y="30">O</text><text x="84" y="99">O</text><text x="166" y="99">O</text><text x="24" y="64">Na</text><text x="218" y="64">Na</text></g><g fill="currentColor" font-size="16"><text x="65" y="19">−</text><text x="177" y="89">−</text><text x="39" y="53">+</text><text x="233" y="53">+</text></g></svg>
 </section>
 <div id="count"><span id="n">0</span> <span id="l"></span></div>
-<script>
-const WORDS=innerWidth<700?15000:22000;   // үгийн тоо (утас гацвал багасгана)
+<script type="module">
+const WORDS=18000;   // бүх төхөөрөмж дээр ижил
 // Нэр, бичиг бүрээр
 const NM={l:"Naso",c:"Насо",zh:"娜索",ja:"ナソ",ko:"나소",th:"นาโซ",lo:"ນາໂຊ",km:"ណាសូ",my:"နာဆို",hi:"नासो",bn:"নাসো",gu:"નાસો",pa:"ਨਾਸੋ",ta:"நாசோ",te:"నాసో",kn:"ನಾಸೋ",ml:"നാസോ",si:"නාසෝ",ar:"ناسو",he:"נאסו",hy:"Նասո",ka:"ნასო",el:"Νάσο",am:"ናሶ",as:"নাছো",or:"ନାସୋ",bo:"ན་སོ",dv:"ނާސޯ",chr:"\u13BE\u13D0",iu:"\u14C7\u14F1"};
 // код|хэл|өгүүлбэр|нэрийн бичиг   (эх сурвалж: Wiktionary, Omniglot)
@@ -412,22 +415,16 @@ const $=id=>document.getElementById(id);let HL=-1;
 let seed=7;const R=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const mix=(a,b,t)=>a+(b-a)*t,sat=x=>Math.min(1,Math.max(0,x));
 
-const cv=$("gl"),gl=cv.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-performance"});
+const cv=$("gl"),gl=cv.getContext("webgl2",{antialias:true,alpha:false,premultipliedAlpha:true,powerPreference:"high-performance"});
 if(!gl){$("to").textContent="Энэ browser 3D дэмжихгүй байна. Chrome эсвэл Safari-гаар нээгээрэй.";$("go").remove();throw Error("no webgl2")}
 
-// --- word atlas
-const AW=2048,AH=4096,CH=64,at=document.createElement("canvas");at.width=AW;at.height=AH;
-const c=at.getContext("2d");c.fillStyle="#fff";c.textBaseline="middle";
+// --- every phrase is drawn once into words.webp, so all devices show the very same letters
+const AW=4096,AH=4096,CH=90,CELLS="0,0,649 649,0,437 1086,0,418 1504,0,378 1882,0,379 2261,0,447 2708,0,531 3239,0,367 0,1,569 569,1,543 1112,1,552 1664,1,376 2040,1,376 2416,1,434 2850,1,348 3198,1,378 3576,1,391 0,2,429 429,2,516 945,2,366 1311,2,591 1902,2,689 2591,2,462 3053,2,539 0,3,810 810,3,628 1438,3,771 2209,3,1229 0,4,883 883,4,655 1538,4,550 2088,4,648 2736,4,982 0,5,1233 1233,5,567 1800,5,369 2169,5,825 2994,5,519 3513,5,236 0,6,434 434,6,581 1015,6,511 1526,6,657 2183,6,624 2807,6,662 0,7,654 654,7,642 1296,7,628 1924,7,425 2349,7,485 2834,7,405 3239,7,420 3659,7,422 0,8,428 428,8,475 903,8,441 1344,8,405 1749,8,436 2185,8,428 2613,8,362 2975,8,519 0,9,668 668,9,540 1208,9,547 1755,9,536 2291,9,493 2784,9,711 0,10,651 651,10,491 1142,10,533 1675,10,437 2112,10,621 2733,10,617 3350,10,650 0,11,409 409,11,496 905,11,396 1301,11,543 1844,11,581 2425,11,585 3010,11,484 3494,11,364 0,12,383 383,12,639 1022,12,519 1541,12,475 2016,12,587 2603,12,491 3094,12,461 0,13,598 598,13,488 1086,13,472 1558,13,663 2221,13,441 2662,13,450 3112,13,513 0,14,639 639,14,419 1058,14,480 1538,14,783 2321,14,661 2982,14,690 0,15,566 566,15,752 1318,15,611 1929,15,646 2575,15,639 3214,15,662 0,16,665 665,16,642 1307,16,858 2165,16,707 2872,16,695 0,17,653 653,17,525 1178,17,632 1810,17,668 2478,17,635 3113,17,715 0,18,586 586,18,577 1163,18,590 1753,18,671 2424,18,703 3127,18,681 0,19,673 673,19,1063 1736,19,748 2484,19,575 3059,19,383 3442,19,466 0,20,492 492,20,376 868,20,376 1244,20,376 1620,20,692 2312,20,451 2763,20,539 3302,20,514 0,21,817 817,21,738 1555,21,747 2302,21,946 0,22,864 864,22,646 1510,22,822 2332,22,596 2928,22,588 3516,22,553 0,23,681 681,23,485 1166,23,559 1725,23,552 2277,23,595 2872,23,453 3325,23,654 0,24,714 714,24,605 1319,24,586 1905,24,523 2428,24,704 3132,24,577 0,25,634 634,25,648 1282,25,459 1741,25,598 2339,25,702 3041,25,399 3440,25,566 0,26,428 428,26,627 1055,26,500 1555,26,499 2054,26,540 2594,26,545 3139,26,238 3377,26,267 3644,26,232 0,27,474 474,27,277 751,27,492 1243,27,644 1887,27,408 2295,27,610 2905,27,351 3256,27,523 0,28,376 376,28,586 962,28,542 1504,28,599 2103,28,541 2644,28,550 3194,28,611 0,29,384 384,29,647 1031,29,535 1566,29,365 1931,29,413 2344,29,434 2778,29,348 3126,29,350 3476,29,513 0,30,452 452,30,471 923,30,474 1397,30,332 1729,30,454 2183,30,542 2725,30,649 3374,30,421 0,31,478 478,31,612 1090,31,389 1479,31,479 1958,31,439 2397,31,528 2925,31,648 0,32,608 608,32,808 1416,32,653 2069,32,640 2709,32,604 3313,32,567 0,33,557 557,33,270 827,33,425 1252,33,467 1719,33,439 2158,33,524 2682,33,506 3188,33,576 0,34,473 473,34,533 1006,34,621 1627,34,404 2031,34,496 2527,34,537 3064,34,552 0,35,564 564,35,512 1076,35,489 1565,35,442 2007,35,349 2356,35,377 2733,35,377 3110,35,551 0,36,470 470,36,586 1056,36,469 1525,36,425 1950,36,451 2401,36,471 2872,36,548 3420,36,461 0,37,542 542,37,446 988,37,589 1577,37,487 2064,37,483 2547,37,748 3295,37,628 0,38,558 558,38,581 1139,38,566 1705,38,494 2199,38,588 2787,38,465 3252,38,458 0,39,651 651,39,492 1143,39,628 1771,39,365 2136,39,485 2621,39,559 3180,39,417 3597,39,405 0,40,414 414,40,516 930,40,492 1422,40,486 1908,40,469 2377,40,494 2871,40,485 3356,40,599 0,41,528 528,41,330 858,41,419 1277,41,440 1717,41,510 2227,41,531 2758,41,449 3207,41,566 0,42,623 623,42,521 1144,42,566 1710,42,518 2228,42,545 2773,42,456 3229,42,492 0,43,502";
+const cells=CELLS.split(" ").map(r=>{const[x,y,w]=r.split(",").map(Number);return{u:x/AW,v:y*CH/AH,w:w/AW,h:CH/AH,asp:w/CH}});
+const loadWords=async()=>{for(let n=0;;n++)try{const im=new Image();im.src="words.webp"+(n?"?"+n:"");await im.decode();return im}catch(e){if(n>4)throw e;await new Promise(r=>setTimeout(r,600*(n+1)))}};
+const at=await loadWords().catch(()=>{const l=$("load");l.style.cssText="position:fixed;inset:0;margin:auto;width:260px;height:60px;background:none;animation:none;text-align:center;font-size:18px";l.textContent="Could not load. Check your connection and open the page again.";throw Error("words")});
 // Georgia misplaces the marks on these letters, Times does not
-const MARK=/[ӐӑӖӗӰӱӦӧӤӥǨǩȞȟ]/,FONT=w=>'px '+(MARK.test(w)?'':'Georgia,')+'"Times New Roman","Noto Serif",serif';
-function pack(size,paint){let ax=0,ay=0;const out=LOVE.map(w=>{
-  let fs=size;c.font=fs+FONT(w);let tw=c.measureText(w).width;
-  if(tw>1000){fs*=1000/tw;c.font=fs+FONT(w);tw=1000}
-  const W=Math.ceil(tw)+20;if(ax+W>AW){ax=0;ay+=CH}
-  if(paint)c.fillText(w,ax+10,ay+CH/2);
-  const r={u:ax/AW,v:ay/AH,w:W/AW,h:CH/AH,asp:W/CH};ax+=W;return r});out.end=ay+CH;return out}
-let fs0=41;while(pack(fs0).end>AH)fs0--;   // wider fonts on phones still fit
-const cells=pack(fs0,true);
+const MARK=/[ӐӑӖӗӰӱӦӧӤӥǨǩȞȟ]/;
 
 // --- parts: 0 petal, 1 sepal, 2 stem, 3 disc, 4 back of head, 5 leaf
 const parts=[],J=()=>R()-.5;
@@ -494,7 +491,7 @@ const VS=`#version 300 es
 precision highp float;
 layout(location=0) in vec4 A;layout(location=1) in vec4 B;layout(location=2) in vec4 C;layout(location=3) in vec4 D;layout(location=4) in vec4 G;
 ${COMMON}uniform vec4 AT[7],CA,CB;uniform float KD[7],AA,AB,Sw;
-out vec2 uv;out vec3 col;
+out vec2 uv;out vec3 col;out float al;
 void main(){
   vec2 k=vec2(float(gl_VertexID&1),float(gl_VertexID>>1));
     int i=int(A.x+.5);vec2 o=k-.5;
@@ -508,7 +505,7 @@ void main(){
   vec3 n=normalize(cross(tv,ts)+1e-9);
   float e=clamp((T-B.w)/1.7,0.,1.);e=e*e*e*(e*(e*6.-15.)+10.);
   float ap=smoothstep(0.,.5,T-B.w+.15+.5*D.y);
-  float big=D.x*mix(1.1,6.5,pow(D.y,5.));
+  al=ap;float big=D.x*mix(1.1,6.5,pow(D.y,5.));
   vec3 b=B.xyz;b.x+=sin(T*.5+D.y*30.)*.25;
   vec3 st=b+rt*o.x*big*D.w+up*o.y*big;
   vec3 w=mix(st,t,e);
@@ -530,7 +527,7 @@ void main(){
   vec3 grn=mix(vec3(.10,.34,.13),vec3(.42,.72,.28),D.y*.7+.3*v);
   vec3 dsc=mix(vec3(.46,.44,.12),vec3(.50,.22,.06),smoothstep(.1,.3,A.y));dsc=mix(dsc,vec3(.95,.55,.10),smoothstep(.45,.64,A.y)*.6)*(.55+.7*D.y);
   vec3 c=kind<.5?pet:kind>2.5&&kind<3.5?dsc:grn;bool gr=kind>.5&&!(kind>2.5&&kind<3.5);
-  c*=.8+.45*f;
+  c*=1.02+.4*f;
   vec3 hot=gr?vec3(.45,1.,.45):vec3(1.,.70,.18);
   col=mix(hot*(.55+.6*D.y),c,smoothstep(.75,1.,e))*ap;
   if(e2>0.){vec3 mc=vec3(1.);float ff=1.;if(G.x>-.5){vec4 at=AT[int(G.x+.5)];float kn=KD[int(G.x+.5)];
@@ -540,8 +537,11 @@ void main(){
   if(HL>=0.)col=sel?vec3(1.,.97,.86)*ap:col*.35;
 }`;
 const FS=`#version 300 es
-precision highp float;in vec2 uv;in vec3 col;uniform sampler2D tx;out vec4 O;
-void main(){float a=texture(tx,uv,-.6).a;a=clamp(a*1.5,0.,1.);if(a<.16)discard;O=vec4(col*(.55+.45*a),a);}`;
+precision highp float;in vec2 uv;in vec3 col;in float al;uniform sampler2D tx;out vec4 O;
+void main(){vec2 w=fwidth(uv)*4096.;float px=max(w.x,w.y),a=texture(tx,uv,-.5).r;
+  float big=smoothstep(1.,.45,px),e=clamp(px*.55,.10,.5);          // close up: redraw a crisp edge
+  a=mix(min(1.,a*mix(1.25,1.9,smoothstep(1.,3.,px))),smoothstep(.5-e,.5+e,a),big);
+  if(a<.01)discard;O=vec4(col*(.8+.28*a)*a,a*al);}`;
 const pr=gl.createProgram();
 for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));gl.attachShader(pr,x)}
 gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
@@ -552,10 +552,10 @@ gl.uniform4fv(U("P3"),parts.flatMap((p,i)=>[p.k,p.layer,i*1.7,p.rb]));
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
 for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,F*4,i*16);gl.vertexAttribDivisor(i,1)}
 gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
-gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,at);gl.generateMipmap(gl.TEXTURE_2D);
+gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,at);gl.generateMipmap(gl.TEXTURE_2D);
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
 const an=gl.getExtension("EXT_texture_filter_anisotropic");if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
-gl.enable(gl.DEPTH_TEST);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.clearColor(.02,.027,.05,1);
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.02,.027,.05,1);
 const uVP=U("VP"),uE=U("eye"),uR=U("rt"),uU=U("up"),uT=U("T"),uB=U("bloom"),uH=U("HL");
 
 // --- solid petals under the words, lit per pixel
@@ -599,7 +599,8 @@ void main(){
   }else c=mix(vec3(.05,.19,.07),vec3(.15,.36,.12),k>4.5||k<1.5?v*.7+.3*exp(-st.x*st.x*90.):.35);
   float d=max(0.,dot(N,L)),bk=max(0.,dot(-N,L)),rim=pow(1.-max(0.,dot(N,V)),3.);
   vec3 o=c*(.30+.62*d+.28*bk+.35*rim)+vec3(1.,.8,.45)*pow(max(0.,dot(N,normalize(L+V))),28.)*.07;
-  if(HL>=0.)o*=.38;
+  o*=1.42;o=mix(o,vec3(1.)-exp(-o*1.25),.35);
+  if(HL>=0.)o*=.34;
   O=vec4(o,1.);
 }`);
 const bg=prog(`#version 300 es
@@ -634,10 +635,26 @@ const solid=prog(GV(false),GF(false)),glass=prog(GV(true),GF(true)),gu=p=>n=>gl.
 const bondEnds=BONDS.map(([i,x])=>{const a=ATOMS[i],l=Math.hypot(a[0],a[1],a[2]),d=[a[0]/l,a[1]/l,a[2]/l],p=(t)=>[d[0]*t+x,d[1]*t,d[2]*t];return[p(.24),p(l-.2)]});
 const molU=[solid,glass].map(p=>{gl.useProgram(p);const u=gu(p);gl.uniform4fv(u("AT"),ATOMS.flatMap(a=>a.slice(0,4)));gl.uniform1fv(u("KD"),ATOMS.map(a=>a[4]));
   gl.uniform3fv(u("BA"),bondEnds.flatMap(b=>b[0]));gl.uniform3fv(u("BB"),bondEnds.flatMap(b=>b[1]));return{p,VP:u("VP"),gr:u("gr"),eye:u("eye"),rt:u("rt"),up:u("up")}});
+// soft glow made from the finished picture
+const bloomP=prog(`#version 300 es
+out vec2 p;void main(){vec2 q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);p=q*.5+.5;gl_Position=vec4(q,0.,1.);}`,`#version 300 es
+precision highp float;in vec2 p;uniform sampler2D pic;uniform vec2 sz;uniform float amt,lod;out vec4 O;
+vec3 s(float l){vec2 h=exp2(l)/sz;vec3 c=vec3(0.);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float w=(x==0?2.:1.)*(y==0?2.:1.);c+=w*textureLod(pic,p+vec2(x,y)*h*.9,l).rgb;}return c/16.;}
+void main(){vec3 c=s(lod)*.45+s(lod+1.)*.55;O=vec4(max(vec3(0.),c-.045)*amt,1.);}`);
+const bzS=gl.getUniformLocation(bloomP,"sz"),bzA=gl.getUniformLocation(bloomP,"amt"),bzL=gl.getUniformLocation(bloomP,"lod");
+gl.useProgram(bloomP);gl.uniform1i(gl.getUniformLocation(bloomP,"pic"),1);
+let pic=null,pw=0,ph=0;
+function glow(W,H,amt){gl.activeTexture(gl.TEXTURE1);
+  if(pw!=W||ph!=H){if(pic)gl.deleteTexture(pic);pic=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,pic);gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(W,H)))+1,gl.RGB8,W,H);pw=W;ph=H;
+    for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)}
+  gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,W,H);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.useProgram(bloomP);gl.bindVertexArray(vNone);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
+  gl.uniform2f(bzS,W,H);gl.uniform1f(bzA,amt);gl.uniform1f(bzL,Math.log2(Math.max(8,Math.min(W,H)*.019)));gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.activeTexture(gl.TEXTURE0)}
 // golden pollen drifting around the flower
 const ND=260,du=prog(`#version 300 es
 precision highp float;uniform mat4 VP;uniform float T,H,dim;out float a;out vec3 tint;
-float h(float n){return fract(sin(n*91.345+7.1)*47453.5453);}
+float h(float n){uint x=uint(n)*747796405u+2891336453u;x=((x>>((x>>28u)+4u))^x)*277803737u;x=(x>>22u)^x;return float(x>>8u)/16777216.;}
 void main(){float i=float(gl_VertexID),r=h(i),q=h(i+300.),w=h(i+600.),z=h(i+900.);
   float an=r*6.2832+T*(.03+.05*q),R=.7+3.1*sqrt(w),life=fract(z+T*(.012+.018*r));
   vec3 p=vec3(cos(an)*R+.22*sin(T*.5+i),mix(-3.2,2.9,life)+.12*sin(T*.7+i*2.),sin(an)*R+.22*cos(T*.43+i*1.7));
@@ -751,11 +768,11 @@ addEventListener("keydown",e=>{if(e.target==$("q")||e.ctrlKey||e.metaKey||e.altK
   e.preventDefault();touch()});
 cv.addEventListener("webglcontextlost",e=>e.preventDefault());cv.addEventListener("webglcontextrestored",()=>location.reload());
 
-const gw=$("glow"),g2=gw.getContext("2d");
-let q=Math.min(devicePixelRatio||1,2),slow=0;
+const DPR=devicePixelRatio||1,best=()=>Math.min(DPR,3,Math.max(1,Math.sqrt(4.2e6/(innerWidth*innerHeight)))),least=()=>Math.min(best(),Math.max(1,DPR*.55));
+let q=best(),slow=16,settled=false;
 function size(){const w=Math.max(1,Math.round(innerWidth*q)),h=Math.max(1,Math.round(innerHeight*q));if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
-  gw.width=Math.max(1,Math.ceil(innerWidth/5));gw.height=Math.max(1,Math.ceil(innerHeight/5))}
-addEventListener("resize",()=>{drop();size()});size();
+}
+addEventListener("resize",()=>{drop();q=Math.min(q,best());size()});size();
 $("l").textContent=`times, in ${LOVE.length} languages`;
 
 function draw(t){
@@ -783,14 +800,14 @@ function draw(t){
   if(grow>0){molDraw(molU[0]);gl.drawArraysInstanced(gl.TRIANGLES,0,MU*MV*6,13)}
   gl.useProgram(pr);gl.bindVertexArray(vWords);gl.uniform1f(uM,morph);if(morph>0){cellU(uCA,uAA,swA);cellU(uCB,uAB,swB);gl.uniform1f(uSw,sw)}
   gl.uniformMatrix4fv(uVP,false,mvp);gl.uniform3fv(uE,eye);gl.uniform3fv(uR,x);gl.uniform3fv(uU,y);gl.uniform1f(uT,t);gl.uniform1f(uB,bl);gl.uniform1f(uH,lit);
-  gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N);
-  if(grow>0){molDraw(molU[1]);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArraysInstanced(gl.TRIANGLES,0,MU*MV*6,7);
-    gl.depthMask(true);gl.disable(gl.BLEND);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE)}
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N);gl.depthMask(true);gl.disable(gl.BLEND);
+  if(grow>0){molDraw(molU[1]);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArraysInstanced(gl.TRIANGLES,0,MU*MV*6,7);
+    gl.depthMask(true);gl.disable(gl.BLEND)}
   placeHeart(mvp,z,di,t);
-  if(t>5){gl.useProgram(du);gl.bindVertexArray(vNone);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);
+  if(t>5){gl.useProgram(du);gl.bindVertexArray(vNone);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);
     gl.uniformMatrix4fv(dV,false,mvp);gl.uniform1f(dT,t);gl.uniform1f(dH,H);gl.uniform1f(dD,lit>=0?.45:1);gl.drawArrays(gl.POINTS,0,ND);
-    gl.depthMask(true);gl.disable(gl.BLEND);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE)}
-  if(q>.8)g2.drawImage(cv,0,0,gw.width,gw.height);else if(gw.width>1)gw.width=1;gw.style.opacity=mix(.6,.38,sat((t-3)/4));
+    gl.depthMask(true);gl.disable(gl.BLEND)}
+  glow(W,H,mix(.62,.46,sat((t-3)/4)));
   let lo=0,hi=N;while(lo<hi){const m=lo+hi>>1;delays[m]<t-1.4?lo=m+1:hi=m}
   $("n").textContent=lo.toLocaleString("en-US");
 }
@@ -818,12 +835,16 @@ function loop(n){requestAnimationFrame(loop);
   const idle=clock>END&&n-lastTouch>9000&&tg.zoom>.8;swayAmt+=((idle?1:0)-swayAmt)*dt*.8;if(clock>END)sway+=dt*.25*swayAmt;
   morph=clamp(morph+(mol?dt/3:-dt/2.6),0,1);
   // lower the resolution only when the device keeps missing frames
-  if(raw<250&&++frames>40){slow+=(raw-slow)*.04;if(slow>24&&q>.75){q=Math.max(.75,q*.8);slow=16;frames=0;size()}}
+  if(raw<250&&++frames>40){slow+=(raw-slow)*.04;
+    if(slow>27){if(q>least()){q=Math.max(least(),q*.88);size()}slow=16;frames=0}}
+  // the opening is the heaviest part, so once it is over go back to full sharpness and judge again
+  if(!settled&&clock>END+1){settled=true;q=best();slow=16;frames=0;size()}
   draw(clock)}
+$("load").remove();
 const dbg=new URLSearchParams(location.hash.slice(1));   // шалгахад: #t=9&q=yapon
 if(dbg.has("q")){const r=find(dbg.get("q"));if(r[0])show(r[0],r[0].l[0])}
 
-if(dbg.has("t")){draw(+dbg.get("t"));console.log("OK words",N,"langs",LOVE.length,"countries",CT.length,"atlasY",cells.end,"font",fs0,"of",AH,"bad",CT.filter(c=>c.l.some(x=>!x)).map(c=>c.n).join(),"glerr",gl.getError(),["yapon","solongos","germany","enetheg","АНУ","tailand","mongol"].map(q=>find(q)[0]?.n).join())}
+if(dbg.has("t")){draw(+dbg.get("t"));console.log("OK words",N,"langs",LOVE.length,"countries",CT.length,"bad",CT.filter(c=>c.l.some(x=>!x)).map(c=>c.n).join(),"glerr",gl.getError(),["yapon","solongos","germany","enetheg","АНУ","tailand","mongol"].map(q=>find(q)[0]?.n).join())}
 else{if(matchMedia("(prefers-reduced-motion: reduce)").matches)clock=END;requestAnimationFrame(loop)}
 </script>
 </body>
